@@ -1269,10 +1269,7 @@ fn a_step_pmi_export_names_the_model_notes_it_leaves_out() {
     let path = dir.join("Box.step");
     let reply = run(&mut s, "file.export_step", json!({"path": path.to_string_lossy(), "pmi": true}));
     let left = reply["pmi"]["not_written"].as_array().cloned().unwrap_or_default();
-    assert!(
-        left.iter().any(|l| l.as_str().is_some_and(|l| l.contains("1 model note not written to STEP"))),
-        "{reply}"
-    );
+    assert!(left.iter().any(|l| l.as_str().is_some_and(|l| l.contains("1 model note not written to STEP"))), "{reply}");
     let text = std::fs::read_to_string(&path).unwrap();
     assert!(!text.contains("Ream after plating"), "the note's text must not reach the STEP file");
 }
